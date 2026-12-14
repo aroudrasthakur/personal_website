@@ -65,6 +65,8 @@ export interface Project {
   demo: string | null;
   website: string | null;
   embedYouTubeDemo?: boolean;
+  /** Featured projects get the full spotlight; the rest are listed in the archive. */
+  featured?: boolean;
   priority: number;
 }
 
@@ -181,7 +183,7 @@ Designed and integrated a scalable serverless backend using AWS Amplify, Cognito
 
 ➤ Created ObsFlow, a Snowflake-backed observability and evaluation framework that captures agent traces, tool calls, latency, citation provenance, response-quality signals, and failures for debugging and root-cause analysis.
 
-➤ Reduced token consumption by approximately 70% (20K to 6K tokens per request).
+➤ Built an 80-question evaluation suite and reduced measured token consumption by approximately 70% (20K to 6K tokens per request).
 
 ➤ Contributed to an internal HR AI assistant using Snowflake Cortex Agents, Cortex Search, SQL, and dbt-backed organizational data; developed question routing, grounding, citation handling, and retrieval evaluation.
 
@@ -195,11 +197,15 @@ Designed and integrated a scalable serverless backend using AWS Amplify, Cognito
 
 ➤ Built asynchronous email queues with delivery-status tracking and service health endpoints, and managed domains, organizational email accounts, and SMTP configuration.
 
-➤ Established GitHub Actions CI/CD with Vitest, Playwright end-to-end tests, and 90% coverage gates.`
+➤ Established GitHub Actions CI/CD with Vitest, Playwright end-to-end tests, and 90% coverage gates.`,
+
+  12: `➤ Incoming Director of ACM Create (starting January 2027), stepping up after leading the Silo team as Project Manager.
+
+➤ Will oversee ACM Create's student project teams, supporting project managers through planning, execution, and delivery.`
 }
 
 export const experiences: Experience[] = [
-  { id: 1, title: "Software Engineer Intern", company: "Hotspring", location: "Barrington, NH", startDate: "2024-08", endDate: "2024-12", description: "Developed full-stack Django and React features, automated S3 workflows, improved UI responsiveness, optimized backend queries, and enhanced live production performance.", technologies: ["React", "Node.js", "Django", "GraphQL", "AWS", "Docker"], logoPath: "/logo/hotspring_logo.jpg", priority: 5, longDescription: experienceLongDescriptions[1], category: "industry" },
+  { id: 1, title: "Software Engineer Intern", company: "Hotspring", location: "Barrington, NH", startDate: "2024-08", endDate: "2024-12", description: "Developed full-stack Django and React features, automated S3 workflows, improved UI responsiveness, optimized backend queries, and enhanced live production performance.", technologies: ["React", "TypeScript", "Django", "GraphQL", "PostgreSQL", "AWS S3", "Celery"], logoPath: "/logo/hotspring_logo.jpg", priority: 5, longDescription: experienceLongDescriptions[1], category: "industry" },
   {
     id: 2,
     title: "Research Assistant - Hand Pose Estimation and Self-Supervised Learning for ASL Recognition",
@@ -229,7 +235,7 @@ export const experiences: Experience[] = [
     longDescription: experienceLongDescriptions[3],
     category: "research",
     links: [
-      { label: "Assistive Technologies for Learning Disabilities: A Systematic Review of Trends and Impact", url: "https://peer.asee.org/assistive-technologies-for-learning-disabilities-a-systematic-review-of-trends-and-impact", kind: "paper", venue: "ASEE-GSW Conference 2025" },
+      { label: "Assistive Technologies for Learning Disabilities: A Systematic Review of Trends and Impact", url: "https://peer.asee.org/assistive-technologies-for-learning-disabilities-a-systematic-review-of-trends-and-impact", kind: "poster", venue: "ASEE-GSW Conference 2025" },
       { label: "Human Pose Estimation research paper", url: "https://www.mdpi.com/2813-4648/4/3/28", kind: "paper", venue: "MDPI - JETA"}
     ],
   },
@@ -242,26 +248,27 @@ export const experiences: Experience[] = [
     startDate: "2025-05",
     endDate: null,
     description: "Researching event-based computer vision with CNNs and ResNet models, developing improved event data representations with the goal of detecting visual precursors to structural failure.",
-    technologies: ["Event Vision", "PyTorch"],
+    technologies: ["Python", "PyTorch", "Event Vision", "ResNet", "CNNs"],
     logoPath: "/logo/university_of_texas_at_arlington_logo.jpg",
     priority: 4,
     longDescription: experienceLongDescriptions[5],
     category: "research",
     links: [
-      { label: "Use of Heatmap Representation for High Speed Event-based Vision", url: "https://uta.engineering/innovationday/posters/2026/poster-53.pdf", kind: "poster", venue: "Innovation Day 2026" },
+      { label: "Heat-Diffusion Modeling of Event Streams Enables Accurate Frequency Estimation of Periodic Motion", url: "https://uta.engineering/innovationday/posters/2026/poster-53.pdf", kind: "poster", venue: "UTA Innovation Day 2026" },
       { label: "AEDAT Stream Viewer (repo)", url: "https://github.com/aroudrasthakur/AEDAT_video_tool", kind: "code" }
     ],
   },
   { id: 6, title: "APSI Student Assistant", company: "Honor's College (UTA)", location: "Arlington, TX", startDate: "2025-06", endDate: "2025-06", description: "Organized and managed a large-scale APSI campus event with 500+ attendees, coordinating logistics, teams, and operations to ensure seamless execution.", technologies: ["Communication"], logoPath: "/logo/university_of_texas_at_arlington_logo.jpg", priority: 1, longDescription: experienceLongDescriptions[6], category: "on-campus" },
-  { id: 7, title: "ACM Create Member", company: "ACM (UTA)", location: "Arlington, TX", startDate: "2025-09", endDate: "2025-12", description: "Serving as ACM Create Member, developing MavsPrep, a web platform that provides UTA students with organized study materials and academic resources.", technologies: ["NextJS"],logoPath: "/logo/acmuta_logo.jpg", priority: 3, longDescription: experienceLongDescriptions[7], category: "on-campus" },
-  { id: 8, title: "AI Engineer Intern", company: "Ozcorp Scientific LLC", location: "Guaynabo, PR", startDate: "2025-12", endDate: "2026-05", description: "Built and deployed an end-to-end AI Research Agent that automates entity resolution, retrieval, extraction, ranking, and reporting, reducing manual effort by 80%+, improving relevance by 30%, and cutting latency by 50% while enhancing accuracy and explainability.", technologies: ["Python", "FastAPI", "React", "LangChain", "NextJS", "AWS", "Docker", "Cursor"], logoPath: "/logo/ozcorp_scientific_logo.jpg", priority: 6, longDescription: experienceLongDescriptions[8], category: "industry" },
-  { id: 9, title: "ACM Create Project Manager", company: "ACM Create Committee (UTA)", location: "Arlington, TX", startDate: "2026-01", endDate: null, description: "Leading a 7-person team building Silo — an LLM prompt evaluation platform — through agile sprints, improving team efficiency by 40% and delivering CI/CD-integrated drift detection.", technologies: ["FastAPI", "PostgreSQL", "Next.js", "Python", "Agile"], logoPath: "/logo/acmuta_logo.jpg", priority: 4, longDescription: experienceLongDescriptions[9], category: "on-campus" },
-  { id: 10, title: "Artificial Intelligence Intern", company: "HF Sinclair", location: "Dallas, TX", startDate: "2026-06", endDate: "2026-08", description: "Built multi-agent LLM workflows with LangGraph and Snowflake Cortex, plus ObsFlow, an observability framework for agent traces and citation provenance; reduced token consumption by approximately 70%.", technologies: ["LangGraph", "Python", "LangChain", "Snowflake", "Cortex Services", "SQL", "DDL", "MLFlow"], logoPath: "/logo/sinclair_logo.jpg", priority: 5, longDescription: experienceLongDescriptions[10], category: "industry" },
+  { id: 7, title: "ACM Create Member", company: "ACM (UTA)", location: "Arlington, TX", startDate: "2025-09", endDate: "2025-12", description: "Built MavPrep in a 4-person team, a real-time exam prep and collaboration platform with chat, voice, and video study rooms, presented at the ACM Create Summit.", technologies: ["Next.js", "React", "TypeScript", "WebRTC", "Socket.IO", "AWS Amplify"], logoPath: "/logo/acmuta_logo.jpg", priority: 3, longDescription: experienceLongDescriptions[7], category: "on-campus" },
+  { id: 8, title: "AI Engineer Intern", company: "Ozcorp Scientific LLC", location: "Guaynabo, PR", startDate: "2025-12", endDate: "2026-05", description: "Built and deployed an end-to-end AI Research Agent that automates entity resolution, retrieval, extraction, ranking, and reporting, reducing manual effort by 80%+, improving relevance by 30%, and cutting latency by 50% while enhancing accuracy and explainability.", technologies: ["Python", "FastAPI", "React", "REST APIs", "Embeddings", "Semantic Search"], logoPath: "/logo/ozcorp_scientific_logo.jpg", priority: 6, longDescription: experienceLongDescriptions[8], category: "industry" },
+  { id: 9, title: "ACM Create Project Manager", company: "ACM Create Committee (UTA)", location: "Arlington, TX", startDate: "2026-01", endDate: "2026-12", description: "Led a 7-person team building Silo — an LLM prompt evaluation platform — through agile sprints, improving team efficiency by 40% and delivering CI/CD-integrated drift detection.", technologies: ["FastAPI", "PostgreSQL", "Next.js", "Python", "Agile"], logoPath: "/logo/acmuta_logo.jpg", priority: 4, longDescription: experienceLongDescriptions[9], category: "on-campus" },
+  { id: 10, title: "Artificial Intelligence Intern", company: "HF Sinclair", location: "Dallas, TX", startDate: "2026-06", endDate: "2026-08", description: "Built multi-agent LLM workflows with LangGraph and Snowflake Cortex, plus ObsFlow, an observability framework for agent traces and citation provenance; built an 80-question evaluation suite and reduced token consumption by approximately 70%.", technologies: ["Python", "LangGraph", "LangChain", "Snowflake Cortex", "SQL", "dbt"], logoPath: "/logo/sinclair_logo.jpg", priority: 5, longDescription: experienceLongDescriptions[10], category: "industry" },
   { id: 11, title: "Director of Technology", company: "HackUTA", location: "Arlington, TX", startDate: "2026-07", endDate: "2026-11", description: "Led 5 engineers building HackUTA's application and event platform (React, TypeScript, Convex) with secure authentication, RBAC, audit logs, and CI/CD.", technologies: ["React", "TypeScript", "Convex", "Vite", "GitHub Actions"], logoPath: "/logo/hackuta_logo.webp", priority: 5, longDescription: experienceLongDescriptions[11], category: "on-campus",
     links: [
       { label: "HackUTA 2026 website", url: "https://hackuta.com", kind: "link", venue: "hackuta.com" },
     ],
   },
+  { id: 12, title: "Director of ACM Create", company: "ACM Create Committee (UTA)", location: "Arlington, TX", startDate: "2027-01", endDate: null, description: "Incoming Director of ACM Create, overseeing the committee's student project teams after a season as Project Manager shipping Silo.", technologies: ["Leadership", "Agile", "Project Management"], logoPath: "/logo/acmuta_logo.jpg", priority: 5, longDescription: experienceLongDescriptions[12], category: "on-campus" },
 ];
 
 export const projects: Project[] = [
@@ -275,14 +282,14 @@ export const projects: Project[] = [
   { id: 8, title: "Personal Portfolio Website", spotlightTag: "Interactive Portfolio Design", spotlightLabel: "DESIGN SYSTEM", spotlightDescription: "Personal portfolio experience built to present projects, research, and technical identity with polished UI.", spotlightBadge: "Frontend Craft", description: "Modern, interactive portfolio built with Astro, React, GSAP, and Three.js, showcasing experience, projects, research, and skills with scroll animations and an interactive 3D hero.", icon: "🎨", tags: ["Astro", "React", "Tailwind CSS", "GSAP", "Three.js"], stars: 0, github: "https://github.com/aroudrasthakur/personal_website", demo: null, website: null, priority: 5 },
   { id: 9, title: "Horizon", spotlightTag: "Disaster Response Platform", spotlightLabel: "IMPACT PRODUCT", spotlightDescription: "Mobile emergency support platform combining disaster tracking, service discovery, and user profiles.", spotlightBadge: "Civic Tech", description: "Horizon is a comprehensive mobile application designed to provide critical support during natural disasters and emergencies. By combining real-time disaster tracking, emergency service location, and user profile management, Horizon empowers both individuals seeking assistance and emergency service providers.", icon: "🚨", tags: ["JavaScript", "TypeScript", "MongoDB", "Streamlit", "React-Native", "HTML", "CSS", "API"], stars: 0, github: "https://github.com/V-prajit/HackUTA6", demo: null, website: null, priority: 8 },
   { id: 10, title: "Slang Detection LLM", spotlightTag: "Slang-Aware NLP Model", spotlightLabel: "MODEL AREA", spotlightDescription: "NLP model focused on interpreting slang-heavy social text for more context-aware language understanding.", spotlightBadge: "NLP Model", description: "A language model fine-tuned to detect and interpret slang terms in social media text, enhancing sentiment analysis accuracy.", icon: "🗣️", tags: ["Python", "TensorFlow", "NLP", "Machine Learning"], stars: 0, github: "https://github.com/aroudrasthakur/SlangDetectionLLM", demo: null, website: null, priority: 7 },
-  { id: 11, title: "Steering Wheel Angle Prediction", spotlightTag: "Autonomous Driving Vision", spotlightLabel: "VISION MODEL", spotlightDescription: "Computer vision model that maps road imagery to steering angle predictions for driving intelligence.", spotlightBadge: "Autonomous AI", description: "Developed a deep learning model to predict steering wheel angles from road images using CNNs, enhancing autonomous driving capabilities.", icon: "🚗", tags: ["Python", "Keras", "Computer Vision", "Deep Learning"], stars: 0, github: "", demo: "https://youtu.be/5VmE4qFt2L8", website: null, priority: 10 },
+  { id: 11, title: "Steering Wheel Angle Prediction", spotlightTag: "Event-Camera Steering Prediction", spotlightLabel: "VISION MODEL", spotlightDescription: "ResNet-18 trained on DDD20 event-camera data to predict steering angles (32.8° RMSE).", spotlightBadge: "Event Vision", description: "Trained ResNet-18 on DDD20 event-camera data for steering angle prediction (32.8° RMSE).", icon: "🚗", tags: ["Python", "PyTorch", "ResNet-18", "Event Vision"], stars: 0, github: "", demo: "https://youtu.be/5VmE4qFt2L8", website: null, priority: 10 },
   { id: 12, title: "Bod-Fix", spotlightTag: "Pose-Based Fitness Coaching", spotlightLabel: "APPLIED AI", spotlightDescription: "Pose-estimation fitness tool that analyzes movement and helps users improve exercise form.", spotlightBadge: "Human Pose", description: "A fitness application that provides the user with a form correction tool to allow the users to perform exercises with the correct form using pose estimation techniques.", icon: "🏋️‍♂️", tags: ["Python", "OpenCV", "Mediapipe", "Flask"], stars: 0, github: "", demo: null, website: null, priority: 8 },
-  { id: 13, title: "AEDAT Stream Viewer", spotlightTag: "Event Camera Visualization", spotlightLabel: "RESEARCH TOOL", spotlightDescription: "Low-latency visualization tool for synchronized event-camera streams and RGB frame playback.", spotlightBadge: "Event Vision", description: "Web app for side-by-side visualization of AEDAT4 event streams and RGB frames. Backend (FastAPI) parses AEDAT files, serves synchronized event windows and frames; frontend (vanilla JS + canvas) renders low-latency event visualization with playback and scrub controls.", icon: "📹", tags: ["Python", "FastAPI", "JavaScript", "AEDAT", "Visualization"], stars: 0, github: "https://github.com/aroudrasthakur/AEDAT_video_tool", demo: null, website: null, priority: 11 },
-  { id: 14, title: "Slackbot", spotlightTag: "LLM Ticket Automation", spotlightLabel: "LLM WORKFLOW", spotlightDescription: "Slack automation system that classifies messages, retrieves context, and turns conversations into live tickets.", spotlightBadge: "AI Automation", description: "Built a Slackbot and realtime Next.js dashboard for Forward-Deployed Engineers that classifies Slack messages with OpenAI and groups them into actionable tickets using vector similarity and strict guardrails. Designed for reliability and scale with sequential message processing, cross-channel context retrieval, and live ticket updates via Socket.IO.", icon: "🏢", tags: ["Slackbot", "Realtime Systems", "LLMs", "Semantic Search", "Next.js", "Node.js", "Socket.IO"], stars: 0, github: "https://github.com/aroudrasthakur/nixo-slackbot", demo: "https://youtu.be/Pks6yqSAxU8", embedYouTubeDemo: true, website: null, priority: 13 },
-  { id: 15, title: "Cicada AML", spotlightTag: "Graph-Based Risk Analysis", spotlightLabel: "INVESTIGATION AI", spotlightDescription: "ML risk-analysis app that scores blockchain wallets, explains risky flows, and supports AML investigations.", spotlightBadge: "Risk Intelligence", description: "Built Cicada AML, an ML risk-analysis application for blockchain transactions that ingests transaction CSVs, builds wallet graphs, runs 185 heuristics and five ML risk lenses trained on the Elliptic Bitcoin dataset, and surfaces suspicious wallets, clusters, flow explanations, reports, and SAR exports in an investigator-style dashboard.", icon: "🕵️", tags: ["AML", "Blockchain", "FastAPI", "React", "Machine Learning", "Graph Analytics", "Supabase", "Risk Scoring"], stars: 0, github: "https://github.com/aroudrasthakur/Cicada-AML", demo: null, website: null, priority: 14 },
-  { id: 16, title: "Silo", spotlightTag: "AI Evaluation Pipelines", spotlightLabel: "FOCUS AREA", spotlightDescription: "Systems for testing, validating, and monitoring AI behavior before it reaches production.", spotlightBadge: "AI Systems", description: "Built Silo, a production-ready prompt testing platform that detects prompt drift, compares baseline vs. candidate versions, runs staged evaluations over stored test cases, and gates deployments with CI-ready pass/fail signals, diagnostics, human review, and optimization telemetry.\n\nTry it out:\n`npm install silo-drift-cli`", icon: "🧪", tags: ["Prompt Testing", "LLM Guardrails", "Vector Search", "Automation", "LLMOps", "FastAPI", "Next.js", "Supabase", "CI/CD"], stars: 5, github: "https://github.com/acmuta/Silo", demo: "https://youtu.be/UvGiuThrQqw", website: "https://silo-frontend.onrender.com/", embedYouTubeDemo: true, priority: 15 },
-  { id: 17, title: "AutoResume", spotlightTag: "AI Resume Generation", spotlightLabel: "AI PRODUCT", spotlightDescription: "Matches a career profile to job descriptions with vector search and renders tailored LaTeX resumes.", spotlightBadge: "Applied AI", description: "AI-powered resume generation platform that matches a structured career profile to job descriptions with pgvector semantic search, optimizes content with GPT-based models, and renders deterministic LaTeX PDFs. Includes AWS Cognito authentication, AES-256-GCM encryption of sensitive user data, and asynchronous Celery/Redis document workflows.", icon: "📄", tags: ["Next.js", "FastAPI", "pgvector", "Celery", "Redis", "AWS Cognito", "LaTeX"], stars: 0, github: "https://github.com/aroudrasthakur/auto_resume", demo: null, website: null, priority: 12 },
-  { id: 18, title: "HackUTA 2026 Platform", spotlightTag: "Hackathon Platform", spotlightLabel: "TEAM PROJECT", spotlightDescription: "Four connected apps for applications, check-in, and event operations at a 24-hour hackathon.", spotlightBadge: "Full-Stack Systems", description: "Led a 5-engineer team building the HackUTA 2026 hackathon platform: a public website, an applicant registration app with draft autosave and email-verified sign-in, an accepted-hacker portal, and an organizer admin app with application review, decision emails, check-in scanning, meals, and a shop, all sharing a Convex backend. Built with shared Zod validation, CSP and rate limiting, role-based access control, audit logs, and Vitest/Playwright testing with coverage gates in CI.", icon: "🎟️", tags: ["React", "TypeScript", "Vite", "Convex", "Tailwind CSS", "Playwright"], stars: 0, github: "https://github.com/aroudrasthakur/hackuta-2026-repository", demo: null, website: "https://register.hackuta.com", priority: 13 },
+  { id: 13, title: "AEDAT Stream Viewer", spotlightTag: "Event Camera Visualization", spotlightLabel: "RESEARCH TOOL", spotlightDescription: "Low-latency visualization tool for synchronized event-camera streams and RGB frame playback.", spotlightBadge: "Event Vision", description: "Web app for side-by-side visualization of AEDAT4 event streams and RGB frames. Backend (FastAPI) parses AEDAT files, serves synchronized event windows and frames; frontend (vanilla JS + canvas) renders low-latency event visualization with playback and scrub controls.", icon: "📹", tags: ["Python", "FastAPI", "JavaScript", "AEDAT", "Visualization"], stars: 0, github: "https://github.com/aroudrasthakur/AEDAT_video_tool", demo: null, website: null, featured: true, priority: 11 },
+  { id: 14, title: "Nixo", spotlightTag: "Real-Time Support Triage", spotlightLabel: "LLM WORKFLOW", spotlightDescription: "Slack triage system that classifies messages, retrieves context, and turns conversations into live tickets.", spotlightBadge: "AI Automation", description: "Built Nixo, a Slackbot and live Socket.IO dashboard for Forward-Deployed Engineers that classifies Slack messages with OpenAI and groups them into tickets using thread context, entity extraction, vector similarity, and LLM validation, cutting duplicate tickets by approximately 60%. Sequential message processing keeps ticket state consistent under concurrency.", icon: "🏢", tags: ["TypeScript", "Next.js", "OpenAI", "Supabase", "Socket.IO", "Vector Search"], stars: 0, github: "https://github.com/aroudrasthakur/nixo-slackbot", demo: "https://youtu.be/Pks6yqSAxU8", embedYouTubeDemo: true, website: null, featured: true, priority: 13 },
+  { id: 15, title: "Cicada AML", spotlightTag: "Graph-Based Risk Analysis", spotlightLabel: "INVESTIGATION AI", spotlightDescription: "ML risk-analysis app that scores blockchain wallets, explains risky flows, and supports AML investigations.", spotlightBadge: "Risk Intelligence", description: "Built Cicada AML, an ML risk-analysis application for blockchain transactions that ingests transaction CSVs, builds wallet graphs, runs 185 heuristics and five ML risk lenses trained on the Elliptic Bitcoin dataset, and surfaces suspicious wallets, clusters, flow explanations, reports, and SAR exports in an investigator-style dashboard.", icon: "🕵️", tags: ["Python", "PyTorch Geometric", "XGBoost", "SHAP", "FastAPI", "React", "Graph Analytics"], stars: 0, github: "https://github.com/aroudrasthakur/Cicada-AML", demo: null, website: null, featured: true, priority: 14 },
+  { id: 16, title: "Silo", spotlightTag: "AI Evaluation Pipelines", spotlightLabel: "FOCUS AREA", spotlightDescription: "Systems for testing, validating, and monitoring AI behavior before it reaches production.", spotlightBadge: "AI Systems", description: "Led a team of 7 building Silo, a production-ready prompt testing platform that detects prompt drift, compares baseline vs. candidate versions, runs staged evaluations over stored test cases, and gates deployments with CI-ready pass/fail signals, diagnostics, human review, and optimization telemetry.\n\nTry it out:\n`npm install silo-drift-cli`", icon: "🧪", tags: ["Python", "FastAPI", "Next.js", "Supabase", "Embeddings", "GitHub Actions", "LLM Evaluation"], stars: 5, github: "https://github.com/acmuta/Silo", demo: "https://youtu.be/UvGiuThrQqw", website: "https://silo-frontend.onrender.com/", embedYouTubeDemo: true, featured: true, priority: 15 },
+  { id: 17, title: "AutoResume", spotlightTag: "AI Resume Generation", spotlightLabel: "AI PRODUCT", spotlightDescription: "Matches a career profile to job descriptions with vector search and renders tailored LaTeX resumes.", spotlightBadge: "Applied AI", description: "AI-powered resume generation platform that matches a structured career profile to job descriptions with pgvector semantic search, optimizes content with GPT-based models, and renders deterministic LaTeX PDFs. Includes AWS Cognito authentication, AES-256-GCM encryption of sensitive user data, and asynchronous Celery/Redis document workflows.", icon: "📄", tags: ["Next.js", "FastAPI", "pgvector", "Celery", "Redis", "AWS Cognito", "LaTeX"], stars: 0, github: "https://github.com/aroudrasthakur/auto_resume", demo: null, website: null, featured: true, priority: 12 },
+  { id: 18, title: "HackUTA 2026 Platform", spotlightTag: "Hackathon Platform", spotlightLabel: "TEAM PROJECT", spotlightDescription: "Four connected apps for applications, check-in, and event operations at a 24-hour hackathon.", spotlightBadge: "Full-Stack Systems", description: "Led a 5-engineer team building the HackUTA 2026 hackathon platform: a public website, an applicant registration app with draft autosave and email-verified sign-in, an accepted-hacker portal, and an organizer admin app with application review, decision emails, check-in scanning, meals, and a shop, all sharing a Convex backend. Built with shared Zod validation, CSP and rate limiting, role-based access control, audit logs, and Vitest/Playwright testing with coverage gates in CI.", icon: "🎟️", tags: ["React", "TypeScript", "Vite", "Convex", "Tailwind CSS", "Playwright"], stars: 0, github: "https://github.com/aroudrasthakur/hackuta-2026-repository", demo: null, website: "https://register.hackuta.com", featured: true, priority: 13 },
   ];
 
 export const publications: Publication[] = [
@@ -302,10 +309,10 @@ export const publications: Publication[] = [
   {
     id: 2,
     title: 'Assistive Technologies for Learning Disabilities: A Systematic Review of Trends and Impact',
-    label: 'Conference paper',
+    label: 'Conference paper · Poster',
     description:
-      'Sole-author systematic review of assistive technologies for students with learning disabilities, presented at the ASEE Gulf-Southwest conference.',
-    kind: 'paper',
+      'Sole-author systematic review of assistive technologies for students with learning disabilities, presented as a poster at the ASEE Gulf-Southwest conference.',
+    kind: 'poster',
     venue: 'ASEE-GSW Conference 2025',
     date: '2025-03',
     links: [
@@ -315,6 +322,23 @@ export const publications: Publication[] = [
       },
     ],
     priority: 9,
+  },
+  {
+    id: 3,
+    title: 'Heat-Diffusion Modeling of Event Streams Enables Accurate Frequency Estimation of Periodic Motion',
+    label: 'Research poster',
+    description:
+      'Represents asynchronous event-camera data as heat kernels that diffuse over time, enabling accurate frequency estimation of periodic motion. Coauthored with Christopher Tran.',
+    kind: 'poster',
+    venue: 'UTA College of Engineering Innovation Day 2026',
+    date: '2026-04',
+    links: [
+      {
+        label: 'View poster (PDF)',
+        url: 'https://uta.engineering/innovationday/posters/2026/poster-53.pdf',
+      },
+    ],
+    priority: 8,
   },
 ];
 
@@ -328,17 +352,10 @@ export interface NewsUpdate {
 }
 
 /** Shown in the newspaper masthead as the last-updated date. */
-export const newsLastUpdated = "2026-11-13";
+export const newsLastUpdated = "2026-12-14";
 
 /** Newest first. Add new entries with the date you want shown on the headline. */
 export const newsUpdates: NewsUpdate[] = [
-  {
-    id: 1,
-    date: "2026-08-05",
-    kicker: "Publication",
-    headline: "MDPI Publication Accepted!!",
-    body: "Co-authored 'Human Pose Estimation in 2D and 3D: A Survey of Analytical Methods, Benchmarking Frameworks, and Engineering Applications' in MDPI.",
-  },
   {
     id: 2,
     date: "2026-08-14",
@@ -347,11 +364,18 @@ export const newsUpdates: NewsUpdate[] = [
     body: "Built AI agents, traced their chaos, and somehow called it an internship.",
   },
   {
-    id: 3,
-    date: "2026-08-17",
+    id: 4,
+    date: "2026-11-30",
     kicker: "HackUTA8",
-    headline: "Joining HackUTA as the director of tech team!",
-    body: "From building at hackathons to building the hackathon itself.",
+    headline: "HackUTA 2026 is a wrap!",
+    body: "The platform held up for 1,000+ applications, check-in, and meals. The tech team can finally sleep.",
+  },
+  {
+    id: 6,
+    date: "2026-12-14",
+    kicker: "New Role",
+    headline: "Named Director of ACM Create!",
+    body: "Stepping up in January 2027 to oversee ACM Create's project teams. From running one team to backing all of them.",
   },
 ];
 

@@ -1,0 +1,171 @@
+---
+import type { Project } from '@/lib/data';
+
+interface Props {
+  items: Project[];
+}
+
+const { items } = Astro.props;
+
+const hasLink = (value: string | null) => Boolean(value && value.trim().length > 0);
+---
+
+{items.length > 0 && (
+  <details class="project-archive">
+    <summary class="project-archive-summary">
+      <span class="project-archive-kicker">Archive</span>
+      <span class="project-archive-title">More projects</span>
+      <span class="project-archive-count">{items.length}</span>
+      <svg class="project-archive-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </summary>
+
+    <ul class="project-archive-grid">
+      {items.map((project) => (
+        <li class="project-archive-card">
+          <div class="project-archive-head">
+            <span class="project-archive-icon" aria-hidden="true">{project.icon}</span>
+            <h3>{project.title}</h3>
+          </div>
+          <p>{project.spotlightDescription ?? project.description}</p>
+          <div class="project-archive-tags">
+            {project.tags.slice(0, 4).map((tag) => <span>{tag}</span>)}
+          </div>
+          <div class="project-archive-links">
+            {hasLink(project.github) && <a href={project.github} target="_blank" rel="noreferrer">Code</a>}
+            {hasLink(project.website) && <a href={project.website!} target="_blank" rel="noreferrer">Site</a>}
+            {hasLink(project.demo) && <a href={project.demo!} target="_blank" rel="noreferrer">Demo</a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </details>
+)}
+
+<style>
+  .project-archive {
+    margin-top: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(140deg, rgba(14, 21, 33, 0.9), rgba(8, 12, 20, 0.78));
+  }
+
+  .project-archive-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.1rem 1.35rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .project-archive-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .project-archive-kicker {
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .project-archive-title {
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .project-archive-count {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .project-archive-chevron {
+    margin-left: auto;
+    color: var(--text-secondary);
+    transition: transform 0.2s ease;
+  }
+
+  .project-archive[open] .project-archive-chevron {
+    transform: rotate(180deg);
+  }
+
+  .project-archive-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0 1.35rem 1.35rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .project-archive-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 1.05rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.02);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .project-archive-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+
+  .project-archive-head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .project-archive-head h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .project-archive-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .project-archive-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .project-archive-tags span {
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+  }
+
+  .project-archive-links {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: auto;
+  }
+
+  .project-archive-links a {
+    color: var(--accent);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .project-archive-links a:hover {
+    text-decoration: underline;
+  }
+</style>

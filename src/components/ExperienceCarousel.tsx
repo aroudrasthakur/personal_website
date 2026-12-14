@@ -460,7 +460,7 @@ function ExperienceModal({
             <div className="exp-modal-company">{exp.company}</div>
             <div className="exp-modal-location">{exp.location}</div>
             <div className="exp-modal-date">
-              {formatDate(exp.startDate)} — {formatDate(exp.endDate)}
+              {formatDate(exp.startDate)} – {formatDate(exp.endDate)}
             </div>
           </div>
 

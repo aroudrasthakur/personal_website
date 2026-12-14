@@ -3,6 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import SkillTicker from '@/components/SkillTicker.astro';
 import ExperienceCarousel from '@/components/ExperienceCarousel';
 import ProjectShowcase from '@/components/ProjectShowcase';
+import ProjectArchive from '@/components/ProjectArchive.astro';
 import PublicationShowcase from '@/components/PublicationShowcase';
 import EmailPopup from '@/components/EmailPopup';
 import ResumeViewer from '@/components/ResumeViewer';
@@ -22,6 +23,8 @@ import {
 
 const sortedExperiences = sortExperiencesByNewest(experiences);
 const sortedProjects = sortProjectsByPriority(projects);
+const featuredProjects = sortedProjects.filter((project) => project.featured);
+const archivedProjects = sortedProjects.filter((project) => !project.featured);
 const sortedPublications = sortPublicationsByNewest(publications);
 const sortedNews = sortNewsByNewest(newsUpdates);
 const leadNews = sortedNews[0];
@@ -64,6 +67,7 @@ const tickerItems = [
         <h1 class="hero-name gradient-text">Aroudra Thakur</h1>
         <p class="hero-subtitle">Full Stack & AI/ML Software Engineer</p>
         <p class="hero-sub2">Computer Vision Enthusiast | Researcher | Builder</p>
+        <p class="hero-edu">B.S. Computer Science (Honors), UT Arlington · Expected May 2027</p>
         <div class="hero-actions">
           <a href="#about" class="glow-button">Explore My Work</a>
           <button class="resume-button" id="openResumeBtn">
@@ -178,11 +182,19 @@ const tickerItems = [
           <p class="page-kicker">About Me</p>
           <h2>Engineer, researcher, and builder focused on turning ambitious ideas into working systems.</h2>
           <p class="about-lead">
-            I'm Aroudra Thakur, CS student at UT Arlington building at the intersection of AI/ML and full-stack engineering. I've architected production AI systems, shipped full-stack features on live platforms, and published research in computer vision spanning human pose estimation, ASL recognition, and event-based vision.
+            I'm a CS Honors student at UT Arlington working across AI/ML and full-stack engineering, from LLM agents and evaluation tooling to research in pose estimation, ASL recognition, and event-based vision.
           </p>
           <p class="about-body">
-            My stack spans PyTorch, LLM orchestration, RAG, React, Django, PostgreSQL, GraphQL, and AWS. I care about systems that are rigorous under the hood and intuitive on the surface, whether that means a well-tuned retrieval pipeline or a dashboard someone actually wants to use. I don't just prototype. I own things end-to-end, from model to interface to deployment.
+            I care about systems that are rigorous under the hood and intuitive on the surface, whether that's a well-tuned retrieval pipeline or a dashboard someone actually wants to use.
           </p>
+
+          <dl class="about-edu">
+            <div><dt>Degree</dt><dd>B.S. Computer Science (Honors)</dd></div>
+            <div><dt>Minor</dt><dd>Mathematics</dd></div>
+            <div><dt>GPA</dt><dd>3.86 / 4.00</dd></div>
+            <div><dt>Graduation</dt><dd>Expected May 2027</dd></div>
+            <div class="about-edu-wide"><dt>Honors</dt><dd>Honors College · Alpha Lambda Delta · President's List · Dean's List · Maverick Academic Scholarship</dd></div>
+          </dl>
 
           <div class="about-pill-row">
             <span class="about-pill">Software Engineering</span>
@@ -251,7 +263,8 @@ const tickerItems = [
       <div class="section-header section-header-left">
         <h2>Projects</h2>
       </div>
-      <ProjectShowcase items={sortedProjects} client:visible />
+      <ProjectShowcase items={featuredProjects} client:visible />
+      <ProjectArchive items={archivedProjects} />
     </div>
   </section>
 
@@ -264,17 +277,6 @@ const tickerItems = [
 
       <div class="contact-cards">
         <EmailPopup client:load />
-        <a
-          href="tel:+16824067019"
-          class="contact-card-link"
-        >
-          <span class="contact-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" role="img">
-              <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.28.56 3.49.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.21.19 2.39.56 3.49a1 1 0 0 1-.25 1.01l-2.19 2.29Z" />
-            </svg>
-          </span>
-          <span>Call</span>
-        </a>
         <a
           href="https://github.com/aroudrasthakur"
           class="contact-card-link"
@@ -318,6 +320,7 @@ const tickerItems = [
         .from('.hero-name', { opacity: 0, y: 40, duration: 0.8 }, '-=0.3')
         .from('.hero-subtitle', { opacity: 0, y: 25, duration: 0.6 }, '-=0.3')
         .from('.hero-sub2', { opacity: 0, y: 20, duration: 0.5 }, '-=0.2')
+        .from('.hero-edu', { opacity: 0, y: 16, duration: 0.5 }, '-=0.3')
         .from('.hero-actions', { opacity: 0, y: 20, duration: 0.5 }, '-=0.2')
         .from('.hero-scroll-indicator', { opacity: 0, duration: 0.8 }, '-=0.2');
     }
@@ -391,7 +394,20 @@ const tickerItems = [
     font-size: 1rem;
     color: var(--text-secondary);
     opacity: 0.7;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-edu {
+    display: inline-block;
+    margin-bottom: 2.25rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 255, 136, 0.22);
+    background: rgba(0, 255, 136, 0.06);
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
   }
 
   .hero-actions {
@@ -876,6 +892,40 @@ const tickerItems = [
     margin-bottom: 1.5rem;
   }
 
+  .about-edu {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .about-edu > div {
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .about-edu .about-edu-wide {
+    grid-column: 1 / -1;
+  }
+
+  .about-edu dt {
+    margin-bottom: 0.2rem;
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .about-edu dd {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
   .about-pill-row {
     display: flex;
     gap: 0.75rem;
@@ -1124,6 +1174,10 @@ const tickerItems = [
 
     .spotlight-stats {
       grid-template-columns: 1fr;
+    }
+
+    .about-edu {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .section-header-left {
